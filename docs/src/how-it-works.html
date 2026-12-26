@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><body style="width:1600px;height:1190px"><div id="r"></div><script>
+const K='#140e0a',W='#fff',Y='#ffd84a',B='#2f5bff',G='#25b865',R='#ff5a36',P='#ffc2d9',L='#bfe3ff';let o='';
+const S=`stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+const t=(x,y,s,z=18,w=500,c=K,a='start')=>o+=`<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" style="fill:${c}" text-anchor="${a}">${s}</text>`;
+const h=(x,y,s,z,c=K)=>o+=`<text class="d" x="${x}" y="${y}" font-size="${z}" style="fill:${c}">${s}</text>`;
+const panel=(x,y,w,hh,f)=>o+=`<rect x="${x+9}" y="${y+9}" width="${w}" height="${hh}" rx="26" fill="${K}"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="26" fill="${f}" ${S}/>`;
+const mod=(x,y,w,hh,a,b,dark)=>{o+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="13" fill="${dark?K:W}" stroke="${K}" stroke-width="4"/>`;const y0=y+(hh-(21+b.length*24))/2;t(x+17,y0+17,a,21,800,dark?W:K);b.forEach((l,i)=>t(x+17,y0+42+i*24,l,18,500,dark?'#f1e9dc':'#3d342d'))};
+const cable=(d,c,w)=>o+=`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+10}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const tag=(x,y,w,s,f=W,z=20)=>{o+=`<rect x="${x-w/2}" y="${y-21}" width="${w}" height="42" rx="12" fill="${f}" stroke="${K}" stroke-width="4"/>`;t(x,y+7,s,z,800,K,'middle')};
+const drum=(x,y,w,a,b)=>{o+=`<path d="M${x} ${y+10}v46c0 13 ${w} 13 ${w} 0v-46" fill="${W}" stroke="${K}" stroke-width="4"/><ellipse cx="${x+w/2}" cy="${y+10}" rx="${w/2}" ry="9" fill="${Y}" stroke="${K}" stroke-width="4"/>`;t(x+w/2,y+38,a,19,800,K,'middle');t(x+w/2,y+57,b,15,500,K,'middle')};
+const face=(x,y,id,bg,skin,hair,shirt,long)=>o+=`<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="50"/></clipPath><circle cx="${x}" cy="${y}" r="50" fill="${bg}"/><g clip-path="url(#${id})"><g transform="translate(${x} ${y-4}) scale(1.08)"><path d="M-38 78 Q-36 40 0 40 Q36 40 38 78z" fill="${shirt}" ${S}/>${long?`<path d="M-31 2 Q-36 48 -24 52 L24 52 Q36 48 31 2z" fill="${hair}" ${S}/>`:''}<circle cy="10" r="27" fill="${skin}" ${S}/><path d="${long?'M-28 6 Q-26 -24 0 -24 Q26 -24 28 6 Q8 2 -2 -10 Q-10 4 -28 6z':'M-28 4 Q-32 -26 2 -25 Q32 -24 28 4 Q20 -8 6 -8 Q-14 -6 -28 4z'}" fill="${hair}" ${S}/><circle cx="-10" cy="12" r="3.500" fill="${K}"/><circle cx="10" cy="12" r="3.500" fill="${K}"/><path d="M-9 21 Q0 32 9 21" ${S} fill="none"/></g></g><circle cx="${x}" cy="${y}" r="50" fill="none" ${S}/>`;
+h(50,104,'How Barecall works',84);
+// Cables first, so panels sit on top of their ends.
+cable('M420 300H620M980 300H1180',L,8);
+cable('M420 676H1180',G,20);
+cable('M420 806H620M980 806H1180',W,8);
+cable('M420 888H620M980 888H1180',R,14);
+cable('M240 940V1040',Y,8);
+for(const [x,n,c,f] of [[50,'Browser A',Y,()=>face(120,222,'fa',P,'#c98a5b','#2a1a12',B,false)],[1170,'Browser B',P,()=>face(1240,222,'fb',L,'#e0a878','#5b2415',G,true)]]){
+ panel(x,150,380,800,c);f();h(x+136,226,n,46);t(x+138,256,'one SDK file, 7 KB gzipped',18,600);
+ mod(x+18,290,344,76,'Your app',['Buttons, video tiles, ringtone']);
+ mod(x+18,378,344,132,'Barecall client',['Login, reconnect, message queue,','opens a new socket before','the host cuts the old one']);
+ mod(x+18,522,344,106,'Call',['Mic, camera, screen share,','people joining and leaving']);
+ mod(x+18,640,344,132,'Peer, one per person',['Offers, answers and clashes,','ICE restart on a new network,','lower bitrate in bigger groups']);
+ mod(x+18,784,344,150,'WebRTC, from the browser',['Echo cancellation, Opus audio,','VP8 or H.264 video, DTLS-SRTP','encryption, ICE path finding'],true);}
+panel(610,150,380,466,B);h(630,205,'Signaling server',42,W);
+mod(628,222,344,68,'ws.js',['WebSocket on a raw socket']);
+mod(628,300,344,68,'token.js',['Signed login and room access']);
+mod(628,378,344,68,'signaling.js',['Online, ringing, rooms, resume']);
+mod(628,456,344,68,'store.js',['Sessions, calls, waiting messages']);
+drum(638,532,150,'Memory','one server');drum(812,532,150,'Redis','many servers');
+panel(610,734,380,216,R);h(630,784,'STUN and TURN relay',38);
+mod(628,798,344,64,'stun.js',['Tells a browser its address']);
+mod(628,872,344,64,'turn.js',['Forwards, cannot decrypt']);
+for(const m of [520,1080]){tag(m,300,136,'WebSocket');t(m,348,'login, ring, accept,',18,600,K,'middle');t(m,372,'offers, candidates',18,600,K,'middle');
+ tag(m,806,132,'my address?',W,18);tag(m,888,132,'if blocked',W,19);t(m,932,'UDP or TCP',18,600,K,'middle');}
+tag(800,676,376,'Audio and video, direct, encrypted',W,20);
+panel(50,1040,380,110,G);h(72,1088,'Your backend',36);t(72,1124,'Signs a short-lived login token',19,700);
+panel(610,1010,940,140,W);h(634,1060,'Where it runs',36);
+t(634,1098,'One Linux server:',19,800);t(806,1098,'everything above, with state in memory.',19);
+t(634,1128,'Vercel:',19,800);t(806,1128,'signaling with Redis. The relay needs its own server, since Vercel has no UDP.',19);
+r.innerHTML=`<svg width="1600" height="1190" viewBox="0 0 1600 1190">${o}</svg>`;
+</script>

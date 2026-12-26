@@ -4,7 +4,7 @@
 
 Self-hosted voice and video calling with zero npm dependencies. The WebSocket server, signaling, STUN/TURN relay, Redis client and browser SDK are all in this repo.
 
-![The demo app](docs/img/demo.png)
+![How Barecall works: two browsers running the SDK, the signaling server with memory or Redis, the STUN and TURN relay, and your backend signing login tokens](docs/img/how-it-works.png)
 
 > Early version (0.1). It has automated tests, including real calls in Chrome, but has not been used in production.
 
@@ -16,10 +16,6 @@ Self-hosted voice and video calling with zero npm dependencies. The WebSocket se
 - **Signaling runs on serverless too.** State lives in Redis, so two people in one call can be on different instances. The SDK opens its next connection before the host cuts the old one.
 - **The relay is locked down.** It uses expiring credentials, refuses to reach private networks, and limits relays per user.
 - **Tests make real calls.** Chrome instances call each other and the tests check that decoded video frames and received audio keep growing, directly and through the relay over UDP and TCP.
-
-## Architecture
-
-![Architecture: two browsers, the signaling server, and the STUN/TURN relay](docs/img/architecture.png)
 
 ## What happens during a call
 
@@ -54,6 +50,8 @@ Media is encrypted between the browsers (DTLS-SRTP). The relay forwards packets 
 Capture, codecs (Opus, VP8/H.264), echo cancellation and encryption come from WebRTC, which is built into every browser.
 
 ## Try it
+
+![The demo app](docs/img/demo.png)
 
     npm run demo        # http://localhost:8787
 
