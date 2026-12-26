@@ -1,21 +1,65 @@
 # Barecall
 
+[![test](https://github.com/Jaivansh-777/barecall/actions/workflows/test.yml/badge.svg)](https://github.com/Jaivansh-777/barecall/actions/workflows/test.yml)
+
 Self-hosted voice and video calling with zero npm dependencies. The WebSocket server, signaling, STUN/TURN relay, Redis client and browser SDK are all in this repo.
 
 ![The demo app](docs/img/demo.png)
 
 > Early version (0.1). It has automated tests, including real calls in Chrome, but has not been used in production.
 
-## How it works
+## What makes it different
+
+- **The whole path is readable.** Many WebRTC projects stop at signaling and point to someone else's relay. Here the relay, the WebSocket protocol and the Redis protocol are short plain JavaScript files with no build step.
+- **Zero npm dependencies.** `npm start` works without `npm install`. The browser SDK is one file, about 7 KB gzipped.
+- **Calls survive a bad network.** The server holds your place for 15 seconds, messages wait in an inbox, and the SDK reconnects and looks for a new network path.
+- **Signaling runs on serverless too.** State lives in Redis, so two people in one call can be on different instances. The SDK opens its next connection before the host cuts the old one.
+- **The relay is locked down.** It uses expiring credentials, refuses to reach private networks, and limits relays per user.
+- **Tests make real calls.** Chrome instances call each other and the tests check that decoded video frames and received audio keep growing, directly and through the relay over UDP and TCP.
+
+## Architecture
+
+![Architecture: two browsers, the signaling server, and the STUN/TURN relay](docs/img/architecture.png)
+
+What happens during a call:
 
 ```mermaid
-flowchart LR
-  A[Browser A<br/>SDK] <-- "WebSocket: ring, accept, connection details" --> S[Signaling]
-  B[Browser B<br/>SDK] <-- WebSocket --> S
-  S <--> R[(Memory or Redis)]
-  A <== "audio and video, direct" ==> B
-  A <-. "audio and video, if direct fails" .-> T[STUN/TURN relay]
-  T <-.-> B
+sequenceDiagram
+  autonumber
+  participant A as Browser A
+  participant S as Signaling
+  participant T as STUN/TURN
+  participant B as Browser B
+  A->>S: WebSocket login with signed token
+  S-->>A: welcome, relay credentials
+  B->>S: WebSocket login with signed token
+  S-->>B: welcome, relay credentials
+  A->>S: call B
+  S->>B: incoming (every free device rings)
+  B->>S: accept
+  S->>A: peer joined
+  B->>S: offer
+  S->>A: offer
+  A->>S: answer
+  S->>B: answer
+  par finding a path
+    A->>T: public address? reserve a relay
+    B->>T: public address? reserve a relay
+    A->>S: ICE candidates
+    S->>B: ICE candidates
+    B->>S: ICE candidates
+    S->>A: ICE candidates
+  end
+  alt direct path works
+    A->>B: encrypted audio and video, both ways
+  else direct path blocked
+    A->>T: encrypted packets
+    T->>B: forwarded, cannot be decrypted here
+  end
+  Note over A,S: Connection drops: seat held for 15 s
+  A->>S: login with resume key
+  S-->>A: same call, waiting messages
+  A->>B: ICE restart finds a new path
 ```
 
 Media is encrypted between the browsers (DTLS-SRTP). The relay forwards packets it cannot read.
@@ -32,6 +76,13 @@ Media is encrypted between the browsers (DTLS-SRTP). The relay forwards packets 
 | Demo app | `demo/` | full calling UI built on the SDK |
 
 Capture, codecs (Opus, VP8/H.264), echo cancellation and encryption come from WebRTC, which is built into every browser.
+
+<details>
+<summary>The same story in one picture</summary>
+
+![What happens when you tap call](docs/img/explainer.png)
+
+</details>
 
 ## Try it
 

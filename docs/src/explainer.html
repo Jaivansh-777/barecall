@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{width:1080px;height:1350px;padding:56px 60px 0;position:relative;overflow:hidden}
+h1{font:400 98px/1 Anton;text-transform:uppercase}.sub{font-size:27px;line-height:1.35;margin:16px 0 22px;color:#3d342d}
+.s{display:grid;grid-template-columns:380px 1fr;gap:38px;align-items:center;height:171px;border-top:2px solid #140e0a}
+.s h2{font-size:30px;font-weight:800;margin-bottom:5px}.s p{font-size:23px;line-height:1.35;color:#3d342d}
+.f{position:absolute;left:0;right:0;bottom:0;background:#140e0a;color:#fff;padding:28px 60px 30px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
+.f b{font:400 56px/1.1 Anton;display:block}.f span{font-size:20px;color:#e6dfd5}
+</style><body><h1>What happens<br>when you tap call</h1><p class="sub">Barecall is an open source voice and video calling kit you host yourself.</p><div id="r"></div>
+<div class="f"><div><b>0</b><span>npm dependencies</span></div><div><b>6.9 KB</b><span>browser SDK, gzipped</span></div><div><b>6</b><span>people max per call</span></div><div><b>MIT</b><span>licensed</span></div></div><script>
+const I='#140e0a',R='#d6300b',B='#1f45cc';
+const dev=(x,n)=>`<rect x="${x}" y="46" width="44" height="76" rx="9" fill="#fff" stroke="${I}" stroke-width="4"/><text x="${x+22}" y="92" font-size="22" font-weight="800" text-anchor="middle">${n}</text>`;
+const srv=(c,l,y=8)=>`<rect x="125" y="${y}" width="130" height="42" rx="10" fill="${c}"/><text x="190" y="${y+28}" font-size="20" font-weight="700" text-anchor="middle">${l}</text>`;
+const mk=c=>`<marker id="k${c.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
+const p=(d,c,w=4,x='',both)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x} marker-end="url(#k${c.slice(1)})" ${both?`marker-start="url(#k${c.slice(1)})"`:''}/>`;
+const Y='#fbeea9',P='#fdd3c5';
+const S=[
+['It rings','A small message goes to the signaling server, which rings every device the other person has open.',srv(Y,'Signaling')+p('M58 66 L119 36',I)+p('M261 36 L322 66',I)],
+['The phones find each other','Each one asks a STUN server for its public address, and they swap answers through signaling.',srv(P,'STUN')+p('M58 66 L119 36',I,4,'',1)+p('M322 66 L261 36',I,4,'',1)+`<text x="190" y="98" font-size="20" text-anchor="middle">“What is my address?”</text>`],
+['Audio and video go direct','Encrypted, straight from one device to the other. No server in the middle.',`<path d="M58 84l24-17v12H298v-12l24 17-24 17v-12H82v12z" fill="${B}"/>`],
+['Blocked? The relay steps in','Some networks refuse direct calls. The TURN relay forwards the packets, but cannot decrypt them.',srv(P,'TURN relay')+`<path d="M60 94 H320" stroke="#b9b0a5" stroke-width="4" stroke-dasharray="4 8"/><path d="M178 82 l24 24 m0 -24 l-24 24" stroke="${R}" stroke-width="6"/>`+p('M58 66 L119 36',R,6,'',1)+p('M322 66 L261 36',R,6,'',1)],
+['Network drops? It recovers','Your place in the call is held for 15 seconds while the SDK reconnects and finds a new path.',`<path d="M60 84 H140" stroke="${B}" stroke-width="10"/><path d="M240 84 H320" stroke="${B}" stroke-width="10"/>`+p('M146 72 Q190 24 234 72',B,5,'stroke-dasharray="9 7"')+`<text x="190" y="116" font-size="22" font-weight="700" text-anchor="middle">15 s</text>`]];
+r.innerHTML=S.map(([h,d,g])=>`<div class="s"><svg width="380" height="140" viewBox="0 0 380 140"><defs>${mk(I)+mk(R)+mk(B)}</defs>${dev(8,'A')}${dev(328,'B')}${g}</svg><div><h2>${h}</h2><p>${d}</p></div></div>`).join('');
+</script>
