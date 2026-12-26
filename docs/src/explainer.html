@@ -1,23 +1,35 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
-body{width:1080px;height:1350px;padding:56px 60px 0;position:relative;overflow:hidden}
-h1{font:400 98px/1 Anton;text-transform:uppercase}.sub{font-size:27px;line-height:1.35;margin:16px 0 22px;color:#3d342d}
-.s{display:grid;grid-template-columns:380px 1fr;gap:38px;align-items:center;height:171px;border-top:2px solid #140e0a}
-.s h2{font-size:30px;font-weight:800;margin-bottom:5px}.s p{font-size:23px;line-height:1.35;color:#3d342d}
-.f{position:absolute;left:0;right:0;bottom:0;background:#140e0a;color:#fff;padding:28px 60px 30px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
-.f b{font:400 56px/1.1 Anton;display:block}.f span{font-size:20px;color:#e6dfd5}
-</style><body><h1>What happens<br>when you tap call</h1><p class="sub">Barecall is an open source voice and video calling kit you host yourself.</p><div id="r"></div>
-<div class="f"><div><b>0</b><span>npm dependencies</span></div><div><b>6.9 KB</b><span>browser SDK, gzipped</span></div><div><b>6</b><span>people max per call</span></div><div><b>MIT</b><span>licensed</span></div></div><script>
-const I='#140e0a',R='#d6300b',B='#1f45cc';
-const dev=(x,n)=>`<rect x="${x}" y="46" width="44" height="76" rx="9" fill="#fff" stroke="${I}" stroke-width="4"/><text x="${x+22}" y="92" font-size="22" font-weight="800" text-anchor="middle">${n}</text>`;
-const srv=(c,l,y=8)=>`<rect x="125" y="${y}" width="130" height="42" rx="10" fill="${c}"/><text x="190" y="${y+28}" font-size="20" font-weight="700" text-anchor="middle">${l}</text>`;
-const mk=c=>`<marker id="k${c.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
-const p=(d,c,w=4,x='',both)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x} marker-end="url(#k${c.slice(1)})" ${both?`marker-start="url(#k${c.slice(1)})"`:''}/>`;
-const Y='#fbeea9',P='#fdd3c5';
-const S=[
-['It rings','A small message goes to the signaling server, which rings every device the other person has open.',srv(Y,'Signaling')+p('M58 66 L119 36',I)+p('M261 36 L322 66',I)],
-['The phones find each other','Each one asks a STUN server for its public address, and they swap answers through signaling.',srv(P,'STUN')+p('M58 66 L119 36',I,4,'',1)+p('M322 66 L261 36',I,4,'',1)+`<text x="190" y="98" font-size="20" text-anchor="middle">“What is my address?”</text>`],
-['Audio and video go direct','Encrypted, straight from one device to the other. No server in the middle.',`<path d="M58 84l24-17v12H298v-12l24 17-24 17v-12H82v12z" fill="${B}"/>`],
-['Blocked? The relay steps in','Some networks refuse direct calls. The TURN relay forwards the packets, but cannot decrypt them.',srv(P,'TURN relay')+`<path d="M60 94 H320" stroke="#b9b0a5" stroke-width="4" stroke-dasharray="4 8"/><path d="M178 82 l24 24 m0 -24 l-24 24" stroke="${R}" stroke-width="6"/>`+p('M58 66 L119 36',R,6,'',1)+p('M322 66 L261 36',R,6,'',1)],
-['Network drops? It recovers','Your place in the call is held for 15 seconds while the SDK reconnects and finds a new path.',`<path d="M60 84 H140" stroke="${B}" stroke-width="10"/><path d="M240 84 H320" stroke="${B}" stroke-width="10"/>`+p('M146 72 Q190 24 234 72',B,5,'stroke-dasharray="9 7"')+`<text x="190" y="116" font-size="22" font-weight="700" text-anchor="middle">15 s</text>`]];
-r.innerHTML=S.map(([h,d,g])=>`<div class="s"><svg width="380" height="140" viewBox="0 0 380 140"><defs>${mk(I)+mk(R)+mk(B)}</defs>${dev(8,'A')}${dev(328,'B')}${g}</svg><div><h2>${h}</h2><p>${d}</p></div></div>`).join('');
+body{width:1080px;height:1350px;padding:44px 48px 0;overflow:hidden}
+h1{font:400 88px/1 Anton;text-transform:uppercase;margin-bottom:26px;display:flex;justify-content:space-between;align-items:flex-end}
+h1 span{font:800 21px/1.3 Archivo;text-transform:none;text-align:right;padding-bottom:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.p{height:372px;border:5px solid #140e0a;border-radius:26px;overflow:hidden;box-shadow:7px 7px 0 #140e0a}
+</style><body><h1>Tap call. Then this.<span>Barecall<br>open source calling kit</span></h1><div class="g" id="r"></div><script>
+const K='#140e0a',W='#fff',Y='#ffd84a',B='#2f5bff',G='#25b865',R='#ff5a36',P='#ffc2d9',C='#fdf6e3';
+const S=`stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+// Person on a phone screen. mood: smile, wow, flat
+const person=(skin,hair,shirt,mood,long)=>`<path d="M-38 78 Q-36 40 0 40 Q36 40 38 78z" fill="${shirt}" ${S}/>${long?`<path d="M-31 2 Q-36 48 -24 52 L24 52 Q36 48 31 2z" fill="${hair}" ${S}/>`:''}<circle cy="10" r="27" fill="${skin}" ${S}/><path d="${long?'M-28 6 Q-26 -24 0 -24 Q26 -24 28 6 Q8 2 -2 -10 Q-10 4 -28 6z':'M-28 4 Q-32 -26 2 -25 Q32 -24 28 4 Q20 -8 6 -8 Q-14 -6 -28 4z'}" fill="${hair}" ${S}/><circle cx="-10" cy="12" r="3.500" fill="${K}"/><circle cx="10" cy="12" r="3.500" fill="${K}"/>${mood=='wow'?`<circle cy="25" r="5" fill="${K}"/>`:mood=='flat'?`<path d="M-7 25H7" ${S} fill="none"/>`:`<path d="M-9 21 Q0 32 9 21" ${S} fill="none"/>`}`;
+const A=m=>person('#c98a5b','#2a1a12',Y,m,false),Q=m=>person('#e0a878','#5b2415',G,m,true);
+const phone=(x,y,rot,screen,inner)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-55" y="-92" width="110" height="184" rx="20" fill="${K}"/><clipPath id="c${x}${y}${rot+20}"><rect x="-45" y="-80" width="90" height="160" rx="11"/></clipPath><g clip-path="url(#c${x}${y}${rot+20})"><rect x="-45" y="-80" width="90" height="160" fill="${screen}"/>${inner}</g><rect x="-14" y="-88" width="28" height="5" rx="2.500" fill="#6b625a"/></g>`;
+const btn=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}" ${S}/>`;
+const tag=(x,y,w,s,f=W,c=K)=>`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-22" width="${w}" height="44" rx="12" fill="${f}" ${S}/><text y="8" text-anchor="middle" font-size="22" font-weight="800" style="fill:${c}">${s}</text></g>`;
+const lock=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-10 -4V-13a10 10 0 0 1 20 0V-4" fill="none" ${S}/><rect x="-17" y="-5" width="34" height="27" rx="6" fill="${Y}" ${S}/></g>`;
+const bub=(x,y,w,s,flip)=>`<g transform="translate(${x} ${y})"><path d="M${flip?w/2-34:-w/2+16} 16 l${flip?16:2} 24 l${flip?4:18} -24z" fill="${W}" ${S}/><rect x="${-w/2}" y="-22" width="${w}" height="42" rx="14" fill="${W}" ${S}/><path d="M${flip?w/2-31:-w/2+19} 18h14" stroke="${W}" stroke-width="7"/><text y="7" text-anchor="middle" font-size="20" font-weight="800">${s}</text></g>`;
+const cable=(d,c,w=15)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const wall=()=>{let s='';for(let r=0;r<7;r++)for(let c=0;c<2;c++){const o=r%2;s+=`<rect x="${198+c*36-(o?0:0)+(o?(c?-12:0):0)}" y="${118+r*26}" width="${o?(c?48:24):36}" height="26" fill="#e88a5c" ${S}/>`}return s};
+const panel=(bg,n,h,cap,art,dark)=>`<div class="p" style="background:${bg}"><svg width="471" height="362" viewBox="0 0 471 362"><text class="d" x="22" y="56" font-size="42" style="fill:${dark?W:K}">${h}</text>${art}<rect y="300" width="471" height="62" fill="${W}"/><path d="M0 300H471" ${S}/><text x="22" y="339" font-size="22.500" font-weight="700">${cap}</text></svg></div>`;
+r.innerHTML=[
+panel(Y,1,'Ring ring','The server rings every open device.',
+ `<path d="M150 180 Q235 90 318 170" fill="none" ${S} stroke-dasharray="2 14"/>`+tag(235,130,128,'signaling')+phone(92,190,-6,P,A('smile')+btn(0,62,R))+phone(376,190,9,'#bfe3ff',Q('wow')+btn(-20,62,R)+btn(20,62,G))+`<path d="M452 118q14 14 12 34M440 262q14 -8 18 -22" fill="none" ${S}/>`),
+panel(P,2,'Where are you?','STUN tells each phone its address.',
+ phone(92,190,0,Y,A('flat'))+phone(379,190,0,'#bfe3ff',Q('flat'))+`<path d="M235 292V150" ${S} stroke-width="11"/><path d="M178 128h100l22 24-22 24H178z" fill="${W}" ${S}/><text x="233" y="161" text-anchor="middle" font-size="26" font-weight="800">STUN</text><path d="M306 196H188l-20 22 20 22h118z" fill="${W}" ${S}/><text x="243" y="225" text-anchor="middle" font-size="18" font-weight="800">you are here</text>`),
+panel(G,3,'Straight through','Encrypted media, no server between.',
+ cable('M140 200 C200 250 270 140 332 200',W,18)+phone(92,190,-4,Y,A('smile'))+phone(379,190,4,P,Q('smile'))+lock(236,184)),
+panel('#bfe3ff',4,'Uh oh, a wall','Some networks block direct calls.',
+ phone(88,190,-5,Y,A('wow'))+phone(383,190,5,P,Q('flat'))+wall()+`<path d="M150 190h26M320 190h-26" ${S} stroke-width="9"/><path d="M168 164l12 10M168 216l12 -10M302 164l-12 10M302 216l-12 -10" ${S}/>`),
+panel(R,5,'Over it we go','The relay forwards, it cannot decrypt.',
+ wall()+cable('M112 118 C140 84 170 92 186 98 L286 98 C304 92 332 84 358 118',Y,13)+phone(84,206,-5,Y,A('smile'))+phone(387,206,5,P,Q('smile'))+tag(235,98,146,'TURN relay')),
+panel(B,6,'Signal lost?','Your seat is held for 15 seconds.',
+ cable('M146 200H176',W,13)+cable('M296 200H326',W,13)+phone(92,190,-8,'#8f8a86',A('flat')+`<path d="M-36 -66L36 -40" stroke="${R}" stroke-width="0"/>`)+phone(379,190,4,P,Q('smile'))+`<rect x="223" y="112" width="26" height="22" rx="5" fill="${Y}" ${S}/><circle cx="236" cy="196" r="58" fill="${W}" ${S}/><path d="M236 196V138A58 58 0 0 1 286 225z" fill="${Y}" ${S}/><circle cx="236" cy="196" r="34" fill="${W}" ${S}/><text class="d" x="236" y="210" text-anchor="middle" font-size="36">15</text>`,true),
+].join('');
 </script>

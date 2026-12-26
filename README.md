@@ -21,46 +21,22 @@ Self-hosted voice and video calling with zero npm dependencies. The WebSocket se
 
 ![Architecture: two browsers, the signaling server, and the STUN/TURN relay](docs/img/architecture.png)
 
-What happens during a call:
+## What happens during a call
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant A as Browser A
-  participant S as Signaling
-  participant T as STUN/TURN
-  participant B as Browser B
-  A->>S: WebSocket login with signed token
-  S-->>A: welcome, relay credentials
-  B->>S: WebSocket login with signed token
-  S-->>B: welcome, relay credentials
-  A->>S: call B
-  S->>B: incoming (every free device rings)
-  B->>S: accept
-  S->>A: peer joined
-  B->>S: offer
-  S->>A: offer
-  A->>S: answer
-  S->>B: answer
-  par finding a path
-    A->>T: public address? reserve a relay
-    B->>T: public address? reserve a relay
-    A->>S: ICE candidates
-    S->>B: ICE candidates
-    B->>S: ICE candidates
-    S->>A: ICE candidates
-  end
-  alt direct path works
-    A->>B: encrypted audio and video, both ways
-  else direct path blocked
-    A->>T: encrypted packets
-    T->>B: forwarded, cannot be decrypted here
-  end
-  Note over A,S: Connection drops: seat held for 15 s
-  A->>S: login with resume key
-  S-->>A: same call, waiting messages
-  A->>B: ICE restart finds a new path
-```
+<p align="center"><img src="docs/img/explainer.png" width="620" alt="Six comic panels: the server rings every open device, STUN tells each phone its address, encrypted media goes straight through, some networks block direct calls, the TURN relay forwards packets it cannot decrypt, and a lost connection keeps its seat for 15 seconds"></p>
+
+<details>
+<summary>The exact order of messages</summary>
+
+1. Both browsers log in over WebSocket with a signed token and get relay credentials back.
+2. A sends `call`. Every free device B has open gets `incoming`.
+3. B sends `accept`, and A is told that B joined.
+4. B sends an offer through signaling, and A sends back an answer.
+5. Both ask STUN for their public address, reserve a relay address, and swap ICE candidates through signaling.
+6. WebRTC picks a working path: direct if possible, otherwise through the relay.
+7. If a connection drops, the SDK logs in again with its resume key, collects waiting messages, and restarts ICE to find a new path.
+
+</details>
 
 Media is encrypted between the browsers (DTLS-SRTP). The relay forwards packets it cannot read.
 
@@ -76,13 +52,6 @@ Media is encrypted between the browsers (DTLS-SRTP). The relay forwards packets 
 | Demo app | `demo/` | full calling UI built on the SDK |
 
 Capture, codecs (Opus, VP8/H.264), echo cancellation and encryption come from WebRTC, which is built into every browser.
-
-<details>
-<summary>The same story in one picture</summary>
-
-![What happens when you tap call](docs/img/explainer.png)
-
-</details>
 
 ## Try it
 
