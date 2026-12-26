@@ -23,7 +23,7 @@ Self-hosted voice and video calling with zero npm dependencies. The WebSocket se
 
 ## What happens during a call
 
-<p align="center"><img src="docs/img/explainer.png" width="620" alt="Six comic panels: the server rings every open device, STUN tells each phone its address, encrypted media goes straight through, some networks block direct calls, the TURN relay forwards packets it cannot decrypt, and a lost connection keeps its seat for 15 seconds"></p>
+<p align="center"><img src="docs/img/call-comic.png" width="620" alt="Six comic panels: the server rings every open device, STUN tells each phone its address, encrypted media goes straight through, some networks block direct calls, the TURN relay forwards packets it cannot decrypt, and a lost connection keeps its seat for 15 seconds"></p>
 
 <details>
 <summary>The exact order of messages</summary>
