@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "rm -rf public && cp -r demo public && cp sdk/barecall.js public/barecall.js",
+  "outputDirectory": "public",
+  "regions": ["bom1"],
+  "functions": { "api/ws.js": { "maxDuration": 300 } },
+  "rewrites": [
+    { "source": "/ws", "destination": "/api/ws" },
+    { "source": "/demo/token", "destination": "/api/demo-token" }
+  ],
+  "headers": [
+    { "source": "/barecall.js", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ]
+}
