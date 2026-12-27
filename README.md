@@ -2,7 +2,7 @@
 
 [![test](https://github.com/Jaivansh-777/barecall/actions/workflows/test.yml/badge.svg)](https://github.com/Jaivansh-777/barecall/actions/workflows/test.yml)
 
-Self-hosted voice and video calling with zero npm dependencies. The WebSocket server, signaling, STUN/TURN relay, Redis client and browser SDK are all in this repo.
+**A custom SDK for voice and video calls, written from scratch.** It comes with its own server that you host yourself: the WebSocket server, signaling, STUN/TURN relay and Redis client are all in this repo, with zero npm dependencies.
 
 ![How Barecall works: two browsers running the SDK, the signaling server with memory or Redis, the STUN and TURN relay, and your backend signing login tokens](docs/img/how-it-works.png)
 

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Self-hosted voice and video calling with zero npm dependencies: signaling, STUN/TURN relay and browser SDK.",
+  "description": "A custom SDK for voice and video calls, written from scratch. Includes its own signaling server and STUN/TURN relay, with zero npm dependencies.",
   "engines": {
     "node": ">=22.2"
   },
